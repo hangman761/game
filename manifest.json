@@ -1,7 +1,7 @@
 {
   "name": "Hangman Ultimate Companion",
   "short_name": "Hangman",
-  "description": "300-word tile-verified companion and pass-and-play referee for the 11-slot, 7-piece 3D printed Hangman set.",
+  "description": "Multiplayer & solo-detective companion for the 11-slot, 7-piece 3D printed Hangman set.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0d0f12",

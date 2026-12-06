@@ -37,33 +37,36 @@
   header {
     background: #13161c;
     border-bottom: 2px solid var(--yellow);
-    padding: 14px 16px;
+    padding: 12px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
   header h1 {
     margin: 0;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     color: var(--yellow);
     letter-spacing: 0.5px;
     text-transform: uppercase;
   }
   header .sub {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     color: var(--muted);
   }
   .score-pill {
     background: var(--panel-2);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 6px 10px;
-    font-size: 0.78rem;
+    padding: 5px 9px;
+    font-size: 0.75rem;
     text-align: right;
-    white-space: nowrap;
+    cursor: pointer;
+    max-width: 55%;
   }
+  .score-pill:active { transform: scale(0.97); }
   .score-pill strong { color: var(--yellow); }
+  .score-pill small { display: block; font-size: 0.63rem; color: var(--muted); margin-top: 2px; }
   .container {
     max-width: 760px;
     margin: 0 auto;
@@ -99,7 +102,7 @@
   }
   .card h2 {
     margin: 0 0 10px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     color: var(--yellow);
     text-transform: uppercase;
     letter-spacing: 0.4px;
@@ -116,11 +119,11 @@
     color: var(--text);
     padding: 10px 12px;
     border-radius: 8px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     flex: 1;
-    min-width: 150px;
+    min-width: 140px;
   }
-  input[type="text"] {
+  input.upper {
     text-transform: uppercase;
     font-weight: 700;
     letter-spacing: 1px;
@@ -132,7 +135,7 @@
     border-radius: 8px;
     padding: 10px 14px;
     font-weight: 800;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     cursor: pointer;
   }
   button.btn:disabled {
@@ -144,16 +147,92 @@
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 9px 12px;
+    padding: 8px 11px;
     font-weight: 600;
-    font-size: 0.83rem;
+    font-size: 0.82rem;
     cursor: pointer;
   }
-  .validation-msg {
-    font-size: 0.82rem;
-    padding: 8px 10px;
-    border-radius: 6px;
+
+  /* Mode Toggle & Detective Roster */
+  .mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .mode-btn {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 9px 8px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .mode-btn.active {
+    background: var(--yellow-bg);
+    border-color: var(--yellow);
+    color: var(--yellow);
+  }
+  .detective-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
     margin-bottom: 8px;
+  }
+  .det-tag {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .det-tag button {
+    background: none;
+    border: none;
+    color: var(--bad);
+    font-weight: 900;
+    cursor: pointer;
+    padding: 0 2px;
+    font-size: 0.9rem;
+  }
+
+  /* Active Turn Banner */
+  .turn-banner {
+    background: var(--yellow);
+    color: #0d0f12;
+    border-radius: 9px;
+    padding: 9px 12px;
+    margin: 8px 0 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 0.92rem;
+  }
+  .turn-banner button {
+    background: #0d0f12;
+    color: var(--yellow);
+    border: none;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .validation-msg {
+    font-size: 0.8rem;
+    padding: 7px 10px;
+    border-radius: 6px;
+    margin-bottom: 6px;
     background: var(--bg);
     border: 1px solid var(--border);
     color: var(--muted);
@@ -167,7 +246,7 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 5px;
-    margin: 12px 0;
+    margin: 10px 0;
   }
   .rack-slot {
     width: 30px;
@@ -215,7 +294,7 @@
     border-radius: 6px;
     padding: 6px 2px;
     text-align: center;
-    font-size: 0.68rem;
+    font-size: 0.67rem;
     color: var(--muted);
     font-weight: 700;
   }
@@ -231,7 +310,7 @@
     background: var(--yellow-bg);
     border: 1px solid var(--yellow-dim);
     color: var(--yellow);
-    font-size: 0.83rem;
+    font-size: 0.82rem;
     font-weight: 700;
     text-align: center;
   }
@@ -273,7 +352,19 @@
     opacity: 0.55;
   }
 
-  /* Word Bank List */
+  /* Scoreboard Table & Word Bank */
+  .score-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    margin-bottom: 10px;
+  }
+  .score-table td, .score-table th {
+    padding: 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .score-table th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; }
   .word-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
@@ -306,7 +397,7 @@
     border-radius: 8px;
     text-align: center;
     font-weight: 800;
-    font-size: 1rem;
+    font-size: 0.96rem;
     margin-bottom: 10px;
   }
   .status-banner.win { background: rgba(34,197,94,0.2); border: 1px solid var(--good); color: var(--good); }
@@ -318,11 +409,11 @@
 <header>
   <div>
     <h1>Hangman Ultimate</h1>
-    <div class="sub">11-Slot Rack &bull; 7-Piece Gallows &bull; 300 Words</div>
+    <div class="sub">11-Slot Rack &bull; 7-Piece Gallows</div>
   </div>
-  <div class="score-pill">
-    Detective: <strong id="scoreGuesser">0</strong><br>
-    Word Maker: <strong id="scoreMaker">0</strong>
+  <div class="score-pill" onclick="promptResetScores()" title="Tap to reset scores">
+    <div id="headerScoreText">Word Maker: <strong>0</strong> | Detective 1: <strong>0</strong></div>
+    <small>Tap here to reset scores</small>
   </div>
 </header>
 
@@ -330,14 +421,34 @@
   <div class="nav-tabs">
     <button class="nav-btn active" onclick="showView('play', this)">Play Round</button>
     <button class="nav-btn" onclick="showView('bank', this)">300 Word Bank</button>
-    <button class="nav-btn" onclick="showView('tiles', this)">Tile &amp; Rules</button>
+    <button class="nav-btn" onclick="showView('tiles', this)">Scores &amp; Rules</button>
   </div>
 
   <!-- VIEW 1: PLAY ROUND -->
   <div id="view-play">
-    <!-- Setup Box -->
+    <!-- Detective Setup Card -->
+    <div class="card" id="playersCard">
+      <h2>1. Detectives &amp; Game Mode (1 vs. Many)</h2>
+      <div class="mode-switch">
+        <button class="mode-btn active" id="modeHotseatBtn" onclick="setGameMode('hotseat')">
+          Hot-Seat Turns<br><span style="font-weight:400; font-size:0.7rem;">Hit keeps turn &bull; Solver wins</span>
+        </button>
+        <button class="mode-btn" id="modeCoopBtn" onclick="setGameMode('coop')">
+          Team Co-Op<br><span style="font-weight:400; font-size:0.7rem;">All Detectives share 1 win</span>
+        </button>
+      </div>
+
+      <div class="detective-tags" id="detectiveTags"></div>
+
+      <div class="row" style="margin-bottom:0;">
+        <input type="text" id="newDetectiveInput" maxlength="16" placeholder="Add detective name...">
+        <button class="btn-dark" onclick="addDetective()">+ Add Player</button>
+      </div>
+    </div>
+
+    <!-- Secret Word Setup Card -->
     <div class="card" id="setupCard">
-      <h2>1. Choose Secret Word (Word Maker)</h2>
+      <h2>2. Word Maker Picks Secret Word</h2>
       <div class="row">
         <select id="catSelect">
           <option value="ALL">All Categories (300 Words)</option>
@@ -348,10 +459,10 @@
         <button class="btn" onclick="startRandomRound()">Random Unplayed Word</button>
       </div>
 
-      <div style="text-align:center; color:var(--muted); font-size:0.78rem; margin:6px 0;">&mdash; OR TYPE YOUR OWN WORD (MAX 11 LETTERS) &mdash;</div>
+      <div style="text-align:center; color:var(--muted); font-size:0.76rem; margin:6px 0;">&mdash; OR TYPE YOUR OWN WORD (MAX 11 LETTERS) &mdash;</div>
 
       <div class="row">
-        <input type="text" id="customWordInput" maxlength="11" placeholder="TYPE SECRET WORD..." oninput="validateCustomInput()">
+        <input type="text" class="upper" id="customWordInput" maxlength="11" placeholder="TYPE SECRET WORD..." oninput="validateCustomInput()">
         <button class="btn" id="startCustomBtn" disabled onclick="startCustomRound()">Use Word</button>
       </div>
       <div class="validation-msg" id="customValidation">Type 2&ndash;11 letters (A&ndash;Z). Checks your exact 3D-printed tile counts live.</div>
@@ -370,6 +481,12 @@
         </div>
       </div>
 
+      <!-- Current Detective Turn Banner -->
+      <div class="turn-banner" id="turnBanner">
+        <span id="turnBannerText">Detective 1's Turn</span>
+        <button id="nextTurnBtn" onclick="advanceTurn()">Skip / Next Player &rarr;</button>
+      </div>
+
       <div id="roundResultBanner" class="status-banner hidden"></div>
 
       <!-- 11-Slot Visual Rack -->
@@ -386,8 +503,8 @@
       </div>
 
       <!-- Letter Guessing / Tile Placement Pad -->
-      <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px; text-align:center;">
-        Tap a letter when guessed (number underneath = yellow tiles left in tray)
+      <div style="font-size:0.76rem; color:var(--muted); margin-bottom:6px; text-align:center;">
+        Tap guessed letter (number underneath = yellow tiles left in tray)
       </div>
       <div class="kbd-grid" id="kbdGrid"></div>
     </div>
@@ -403,7 +520,7 @@
           <option value="Animals">2. Animals (100)</option>
           <option value="Plants & Flowers">3. Plants &amp; Flowers (100)</option>
         </select>
-        <input type="text" id="bankSearch" placeholder="Search word..." oninput="renderBank()">
+        <input type="text" class="upper" id="bankSearch" placeholder="Search word..." oninput="renderBank()">
       </div>
       <div class="row" style="justify-content:space-between; align-items:center;">
         <span style="font-size:0.8rem; color:var(--muted);" id="playedStats">0 / 300 played</span>
@@ -413,20 +530,22 @@
     </div>
   </div>
 
-  <!-- VIEW 3: TILES & RULES -->
+  <!-- VIEW 3: SCORES & RULES -->
   <div id="view-tiles" class="hidden">
     <div class="card">
-      <h2>Physical Set &amp; Rules</h2>
-      <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">
-        Built specifically for your <strong>Hangman Ultimate Full Game Edition</strong> 3D print:
-      </p>
-      <ul style="font-size:0.86rem; padding-left:18px; line-height:1.55;">
-        <li><strong>11-Slot Standing Rack:</strong> Every word in this app is 11 letters or shorter so it always fits across your top rack.</li>
-        <li><strong>7-Piece Gallows (7 Strikes):</strong> Wrong guesses add pieces in exact build order: <strong>1. Rope &rarr; 2. Head &rarr; 3. Body &rarr; 4. Left Arm &rarr; 5. Right Arm &rarr; 6. Left Leg &rarr; 7. Right Leg</strong>.</li>
+      <h2>Session Scoreboard</h2>
+      <table class="score-table" id="scoreTable"></table>
+      <button class="btn" style="width:100%;" onclick="resetAllScores()">Reset All Scores to 0</button>
+    </div>
+
+    <div class="card">
+      <h2>Physical Set &amp; Multiplayer Rules</h2>
+      <ul style="font-size:0.84rem; padding-left:18px; line-height:1.55; margin:0;">
+        <li><strong>Hot-Seat Turns:</strong> Guessing a letter in the word lets that Detective keep guessing; a wrong guess adds a gallows piece and passes the turn to the next Detective. Whoever reveals the last letter wins the point.</li>
+        <li><strong>Team Co-Op:</strong> Detectives take turns around the table; solving the word before 7 strikes scores 1 point for the Detective Team.</li>
+        <li><strong>11-Slot Rack &amp; 7-Piece Gallows:</strong> Wrong guesses build in exact order: <strong>1. Rope &rarr; 2. Head &rarr; 3. Body &rarr; 4. L-Arm &rarr; 5. R-Arm &rarr; 6. L-Leg &rarr; 7. R-Leg</strong>.</li>
         <li><strong>Exact Tile Inventory:</strong> A&times;4, B&times;2, C&times;2, D&times;2, E&times;3, F&times;2, G&times;2, H&times;2, I&times;4, J&times;2, K&times;2, L&times;2, M&times;2, N&times;2, O&times;4, P&times;2, Q&times;1, R&times;2, S&times;2, T&times;2, U&times;2, V&times;1, W&times;2, X&times;1, Y&times;2, Z&times;2.</li>
-        <li><strong>Install Offline:</strong> Open your hosted link in Safari (iPhone) or Chrome (Android) and tap <em>Add to Home Screen / Install App</em>.</li>
       </ul>
-      <button class="btn-dark" style="width:100%;" onclick="resetScores()">Reset Win/Loss Scoreboard</button>
     </div>
   </div>
 </div>
@@ -445,13 +564,7 @@ const TILE_INVENTORY = {
 };
 
 const GALLOWS_PIECES = [
-  "1. Rope",
-  "2. Head",
-  "3. Body",
-  "4. L-Arm",
-  "5. R-Arm",
-  "6. L-Leg",
-  "7. R-Leg"
+  "1. Rope", "2. Head", "3. Body", "4. L-Arm", "5. R-Arm", "6. L-Leg", "7. R-Leg"
 ];
 
 const WORD_DATA = {
@@ -460,17 +573,28 @@ const WORD_DATA = {
   "Plants & Flowers": ["ACACIA", "ACONITE", "AGAVE", "ALDER", "ALFALFA", "ALMOND", "ALOE", "AMARANTH", "AMARYLLIS", "ANEMONE", "APPLE", "APRICOT", "ARTICHOKE", "ASH", "ASPARAGUS", "ASPEN", "ASTER", "AVOCADO", "AZALEA", "BAMBOO", "BANANA", "BANYAN", "BARLEY", "BASIL", "BEGONIA", "BIRCH", "BLACKBERRY", "BORAGE", "BONSAI", "BROCCOLI", "BUCKEYE", "BUTTERCUP", "CACTUS", "CAMELLIA", "CARNATION", "CEDAR", "CELERY", "CHAMOMILE", "CHERRY", "CHESTNUT", "CHICORY", "CLOVER", "COCONUT", "COLUMBINE", "CORNFLOWER", "COTTONWOOD", "CROCUS", "CYCLAMEN", "CYPRESS", "DAFFODIL", "DAHLIA", "DAISY", "DANDELION", "DOGWOOD", "EDELWEISS", "ELM", "EUCALYPTUS", "FENNEL", "FERN", "FICUS", "FIG", "FORSYTHIA", "FOXGLOVE", "FUCHSIA", "GARDENIA", "GARLIC", "GERANIUM", "GINGER", "GINKGO", "GLADIOLUS", "GOLDENROD", "HAWTHORN", "HAZELNUT", "HEATHER", "HEMLOCK", "HIBISCUS", "HICKORY", "HOLLY", "HONEYSUCKLE", "HYACINTH", "HYDRANGEA", "IRIS", "IVY", "JASMINE", "JUNIPER", "LARCH", "LARKSPUR", "LAUREL", "LAVENDER", "LEMON", "LILAC", "LILY", "LOTUS", "MAGNOLIA", "MAHOGANY", "MAPLE", "MARIGOLD", "ORCHID", "PEONY", "SUNFLOWER"]
 };
 
-const PLAYED_KEY = "hangman_ult_played_v1";
-const SCORE_KEY = "hangman_ult_scores_v1";
+const PLAYED_KEY = "hangman_ult_played_v2";
+const SESSION_KEY = "hangman_ult_session_v2";
 
-let state = {
-  secretWord: "",
-  category: "",
-  guessed: new Set(),
-  strikes: 0,
-  peek: false,
-  over: false
-};
+function loadSession() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SESSION_KEY));
+    if (raw && Array.isArray(raw.detectives) && raw.detectives.length > 0) return raw;
+  } catch {}
+  return {
+    mode: "hotseat",
+    makerScore: 0,
+    teamScore: 0,
+    detectives: [{ name: "Detective 1", score: 0 }]
+  };
+}
+
+let session = loadSession();
+
+function saveSession() {
+  try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch {}
+  renderPlayersUI();
+}
 
 function getPlayed() {
   try { return new Set(JSON.parse(localStorage.getItem(PLAYED_KEY) || "[]")); }
@@ -479,18 +603,90 @@ function getPlayed() {
 function savePlayed(s) {
   try { localStorage.setItem(PLAYED_KEY, JSON.stringify([...s])); } catch {}
 }
-function getScores() {
-  try { return JSON.parse(localStorage.getItem(SCORE_KEY) || '{"guesser":0,"maker":0}'); }
-  catch { return { guesser: 0, maker: 0 }; }
+
+let state = {
+  secretWord: "",
+  category: "",
+  guessed: new Set(),
+  strikes: 0,
+  turnIndex: 0,
+  peek: false,
+  over: false
+};
+
+function setGameMode(mode) {
+  session.mode = mode;
+  saveSession();
+  if (!document.getElementById("boardCard").classList.contains("hidden")) renderRound();
 }
-function saveScores(sc) {
-  try { localStorage.setItem(SCORE_KEY, JSON.stringify(sc)); } catch {}
-  updateScoreUI();
+
+function addDetective() {
+  const input = document.getElementById("newDetectiveInput");
+  const name = input.value.trim() || `Detective ${session.detectives.length + 1}`;
+  session.detectives.push({ name: name, score: 0 });
+  input.value = "";
+  saveSession();
 }
-function updateScoreUI() {
-  const sc = getScores();
-  document.getElementById("scoreGuesser").textContent = sc.guesser;
-  document.getElementById("scoreMaker").textContent = sc.maker;
+
+function removeDetective(idx) {
+  if (session.detectives.length <= 1) return;
+  session.detectives.splice(idx, 1);
+  if (state.turnIndex >= session.detectives.length) state.turnIndex = 0;
+  saveSession();
+}
+
+function renderPlayersUI() {
+  document.getElementById("modeHotseatBtn").classList.toggle("active", session.mode === "hotseat");
+  document.getElementById("modeCoopBtn").classList.toggle("active", session.mode === "coop");
+
+  const tagsEl = document.getElementById("detectiveTags");
+  tagsEl.innerHTML = "";
+  session.detectives.forEach((d, idx) => {
+    const span = document.createElement("span");
+    span.className = "det-tag";
+    const removeBtn = session.detectives.length > 1
+      ? `<button onclick="removeDetective(${idx})" title="Remove">&times;</button>`
+      : "";
+    span.innerHTML = `${d.name} (${d.score}) ${removeBtn}`;
+    tagsEl.appendChild(span);
+  });
+
+  // Header score summary
+  const hdr = document.getElementById("headerScoreText");
+  if (session.mode === "coop") {
+    hdr.innerHTML = `Word Maker: <strong>${session.makerScore}</strong> | Team: <strong>${session.teamScore}</strong>`;
+  } else if (session.detectives.length === 1) {
+    hdr.innerHTML = `Word Maker: <strong>${session.makerScore}</strong> | ${session.detectives[0].name}: <strong>${session.detectives[0].score}</strong>`;
+  } else {
+    const topDet = [...session.detectives].sort((a, b) => b.score - a.score)[0];
+    hdr.innerHTML = `Maker: <strong>${session.makerScore}</strong> | Lead: <strong>${topDet.name} (${topDet.score})</strong>`;
+  }
+
+  // Scoreboard table in tab 3
+  const tbl = document.getElementById("scoreTable");
+  let rows = `<tr><th>Player / Role</th><th>Wins</th></tr>
+    <tr><td><strong>Word Maker</strong></td><td><strong>${session.makerScore}</strong></td></tr>`;
+  if (session.mode === "coop") {
+    rows += `<tr><td>Detective Team (${session.detectives.map(d => d.name).join(", ")})</td><td><strong>${session.teamScore}</strong></td></tr>`;
+  } else {
+    session.detectives.forEach(d => {
+      rows += `<tr><td>${d.name}</td><td><strong>${d.score}</strong></td></tr>`;
+    });
+  }
+  tbl.innerHTML = rows;
+}
+
+function promptResetScores() {
+  if (confirm("Reset all Word Maker and Detective scores to 0?")) {
+    resetAllScores();
+  }
+}
+
+function resetAllScores() {
+  session.makerScore = 0;
+  session.teamScore = 0;
+  session.detectives.forEach(d => d.score = 0);
+  saveSession();
 }
 
 function showView(view, btn) {
@@ -500,6 +696,7 @@ function showView(view, btn) {
     document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
   });
   if (view === "bank") renderBank();
+  if (view === "tiles") renderPlayersUI();
 }
 
 function checkWordTiles(word) {
@@ -564,9 +761,11 @@ function beginRound(word, category) {
     category: category,
     guessed: new Set(),
     strikes: 0,
+    turnIndex: 0,
     peek: false,
     over: false
   };
+  document.getElementById("playersCard").classList.add("hidden");
   document.getElementById("setupCard").classList.add("hidden");
   document.getElementById("boardCard").classList.remove("hidden");
   document.getElementById("roundResultBanner").classList.add("hidden");
@@ -576,6 +775,7 @@ function beginRound(word, category) {
 
 function abortRound() {
   document.getElementById("boardCard").classList.add("hidden");
+  document.getElementById("playersCard").classList.remove("hidden");
   document.getElementById("setupCard").classList.remove("hidden");
 }
 
@@ -585,50 +785,93 @@ function togglePeek() {
   renderRound();
 }
 
+function advanceTurn() {
+  if (state.over || session.detectives.length <= 1) return;
+  state.turnIndex = (state.turnIndex + 1) % session.detectives.length;
+  renderRound();
+}
+
 function guessLetter(ch) {
   if (state.over || state.guessed.has(ch)) return;
   state.guessed.add(ch);
-  if (!state.secretWord.includes(ch)) {
+  const isHit = state.secretWord.includes(ch);
+
+  if (!isHit) {
     state.strikes = Math.min(7, state.strikes + 1);
   }
-  checkWinLoss();
+
+  const finished = checkWinLoss();
+  if (!finished && session.detectives.length > 1) {
+    if (session.mode === "coop") {
+      // Rotate turns around the team on every guess
+      state.turnIndex = (state.turnIndex + 1) % session.detectives.length;
+    } else if (!isHit) {
+      // Hot-seat: keep turn on a hit, advance to next detective on a miss
+      state.turnIndex = (state.turnIndex + 1) % session.detectives.length;
+    }
+  }
   renderRound();
 }
 
 function manualWrongGuess() {
   if (state.over) return;
   state.strikes = Math.min(7, state.strikes + 1);
-  checkWinLoss();
+  const finished = checkWinLoss();
+  if (!finished && session.detectives.length > 1) {
+    state.turnIndex = (state.turnIndex + 1) % session.detectives.length;
+  }
   renderRound();
 }
 
 function checkWinLoss() {
   const allRevealed = [...state.secretWord].every(ch => state.guessed.has(ch));
   const banner = document.getElementById("roundResultBanner");
-  const sc = getScores();
+  const activeDet = session.detectives[state.turnIndex] || session.detectives[0];
 
   if (allRevealed) {
     state.over = true;
     state.peek = true;
-    sc.guesser += 1;
-    saveScores(sc);
-    banner.textContent = `DETECTIVE WINS! Word: ${state.secretWord}`;
+    if (session.mode === "coop") {
+      session.teamScore += 1;
+      banner.textContent = `DETECTIVE TEAM WINS! Word: ${state.secretWord}`;
+    } else {
+      activeDet.score += 1;
+      banner.textContent = `${activeDet.name.toUpperCase()} WINS! Word: ${state.secretWord}`;
+    }
+    saveSession();
     banner.className = "status-banner win";
     banner.classList.remove("hidden");
+    return true;
   } else if (state.strikes >= 7) {
     state.over = true;
     state.peek = true;
-    sc.maker += 1;
-    saveScores(sc);
-    banner.textContent = `GALLOWS COMPLETE! Word was: ${state.secretWord}`;
+    session.makerScore += 1;
+    saveSession();
+    banner.textContent = `GALLOWS COMPLETE — WORD MAKER WINS! Word: ${state.secretWord}`;
     banner.className = "status-banner lose";
     banner.classList.remove("hidden");
+    return true;
   }
+  return false;
 }
 
 function renderRound() {
   document.getElementById("roundCategoryLabel").textContent = state.category.toUpperCase();
   document.getElementById("roundLengthLabel").textContent = ` • ${state.secretWord.length} Letters`;
+
+  // Active turn banner
+  const turnBanner = document.getElementById("turnBanner");
+  const turnText = document.getElementById("turnBannerText");
+  const nextBtn = document.getElementById("nextTurnBtn");
+  if (state.over) {
+    turnBanner.classList.add("hidden");
+  } else {
+    turnBanner.classList.remove("hidden");
+    const activeDet = session.detectives[state.turnIndex] || session.detectives[0];
+    const modeTag = session.mode === "coop" ? " (Team Co-Op)" : " (Hot-Seat)";
+    turnText.textContent = `Turn: ${activeDet.name}${session.detectives.length > 1 ? modeTag : ""}`;
+    nextBtn.classList.toggle("hidden", session.detectives.length <= 1);
+  }
 
   // Render rack
   const rack = document.getElementById("rackBar");
@@ -720,11 +963,7 @@ function resetPlayedWords() {
   renderBank();
 }
 
-function resetScores() {
-  saveScores({ guesser: 0, maker: 0 });
-}
-
-updateScoreUI();
+renderPlayersUI();
 </script>
 </body>
 </html>
