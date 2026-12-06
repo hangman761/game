@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#facc15">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hangman">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23111317%22/%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22464%22%20height%3D%22464%22%20rx%3D%2276%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2214%22/%3E%0A%20%20%3Cpath%20d%3D%22M130%20410%20H270%20M185%20410%20V110%20H335%20V165%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M185%20170%20L245%20110%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ccircle%20cx%3D%22335%22%20cy%3D%22198%22%20r%3D%2230%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Crect%20x%3D%22315%22%20y%3D%22234%22%20width%3D%2240%22%20height%3D%2272%22%20rx%3D%2214%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Cpath%20d%3D%22M312%20248%20L282%20292%20M358%20248%20L388%20292%20M324%20306%20L310%20364%20M346%20306%20L360%20364%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%0A%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23111317%22/%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22464%22%20height%3D%22464%22%20rx%3D%2276%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2214%22/%3E%0A%20%20%3Cpath%20d%3D%22M130%20410%20H270%20M185%20410%20V110%20H335%20V165%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M185%20170%20L245%20110%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ccircle%20cx%3D%22335%22%20cy%3D%22198%22%20r%3D%2230%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Crect%20x%3D%22315%22%20y%3D%22234%22%20width%3D%2240%22%20height%3D%2272%22%20rx%3D%2214%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Cpath%20d%3D%22M312%20248%20L282%20292%20M358%20248%20L388%20292%20M324%20306%20L310%20364%20M346%20306%20L360%20364%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%0A%3C/svg%3E">
+<title>Hangman Ultimate Companion</title>
+<style>
+  :root {
+    --bg: #0d0f12;
+    --panel: #171a21;
+    --panel-2: #20242e;
+    --border: #2e3442;
+    --yellow: #facc15;
+    --yellow-dim: #ca8a04;
+    --yellow-bg: rgba(250, 204, 21, 0.12);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --good: #22c55e;
+    --bad: #ef4444;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.35;
+    padding-bottom: 36px;
+  }
+  header {
+    background: #13161c;
+    border-bottom: 2px solid var(--yellow);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--yellow);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  header .sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .score-pill {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .score-pill strong { color: var(--yellow); }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 12px;
+  }
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .nav-btn {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 10px 6px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .nav-btn.active {
+    background: var(--yellow);
+    color: #0d0f12;
+    border-color: var(--yellow);
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+    color: var(--yellow);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  select, input[type="text"] {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    flex: 1;
+    min-width: 150px;
+  }
+  input[type="text"] {
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  button.btn {
+    background: var(--yellow);
+    color: #0d0f12;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  button.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  button.btn-dark {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-weight: 600;
+    font-size: 0.83rem;
+    cursor: pointer;
+  }
+  .validation-msg {
+    font-size: 0.82rem;
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .validation-msg.ok { border-color: var(--good); color: var(--good); }
+  .validation-msg.err { border-color: var(--bad); color: var(--bad); }
+
+  /* Rack & Gallows Stage */
+  .rack-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin: 12px 0;
+  }
+  .rack-slot {
+    width: 30px;
+    height: 38px;
+    background: #090a0d;
+    border: 2px solid #3f4656;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.15rem;
+    color: var(--yellow);
+  }
+  .rack-slot.filled {
+    background: var(--yellow);
+    color: #0d0f12;
+    border-color: var(--yellow);
+  }
+  .rack-slot.secret-peek {
+    color: rgba(250, 204, 21, 0.35);
+  }
+  .strikes-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .strikes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84rem;
+    margin-bottom: 8px;
+  }
+  .piece-pills {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .piece-pill {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 2px;
+    text-align: center;
+    font-size: 0.68rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .piece-pill.active {
+    background: var(--bad);
+    border-color: #fca5a5;
+    color: #fff;
+  }
+  .next-piece-banner {
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: var(--yellow-bg);
+    border: 1px solid var(--yellow-dim);
+    color: var(--yellow);
+    font-size: 0.83rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  /* Interactive Keyboard & Tile Counts */
+  .kbd-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+  }
+  .key-btn {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 2px;
+    color: var(--text);
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .key-btn small {
+    font-size: 0.65rem;
+    color: var(--yellow);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .key-btn.hit {
+    background: rgba(34, 197, 94, 0.2);
+    border-color: var(--good);
+    color: var(--good);
+  }
+  .key-btn.miss {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: var(--bad);
+    color: var(--bad);
+    opacity: 0.55;
+  }
+
+  /* Word Bank List */
+  .word-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 6px;
+  }
+  .word-chip {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 9px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+  .word-chip.played {
+    opacity: 0.4;
+    text-decoration: line-through;
+  }
+  .word-chip span.num {
+    color: var(--muted);
+    font-size: 0.72rem;
+    margin-right: 5px;
+  }
+  .hidden { display: none !important; }
+  .status-banner {
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+  .status-banner.win { background: rgba(34,197,94,0.2); border: 1px solid var(--good); color: var(--good); }
+  .status-banner.lose { background: rgba(239,68,68,0.2); border: 1px solid var(--bad); color: #fca5a5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Hangman Ultimate</h1>
+    <div class="sub">11-Slot Rack &bull; 7-Piece Gallows &bull; 300 Words</div>
+  </div>
+  <div class="score-pill">
+    Detective: <strong id="scoreGuesser">0</strong><br>
+    Word Maker: <strong id="scoreMaker">0</strong>
+  </div>
+</header>
+
+<div class="container">
+  <div class="nav-tabs">
+    <button class="nav-btn active" onclick="showView('play', this)">Play Round</button>
+    <button class="nav-btn" onclick="showView('bank', this)">300 Word Bank</button>
+    <button class="nav-btn" onclick="showView('tiles', this)">Tile &amp; Rules</button>
+  </div>
+
+  <!-- VIEW 1: PLAY ROUND -->
+  <div id="view-play">
+    <!-- Setup Box -->
+    <div class="card" id="setupCard">
+      <h2>1. Choose Secret Word (Word Maker)</h2>
+      <div class="row">
+        <select id="catSelect">
+          <option value="ALL">All Categories (300 Words)</option>
+          <option value="Common Nouns">Common Nouns (100)</option>
+          <option value="Animals">Animals (100)</option>
+          <option value="Plants & Flowers">Plants &amp; Flowers (100)</option>
+        </select>
+        <button class="btn" onclick="startRandomRound()">Random Unplayed Word</button>
+      </div>
+
+      <div style="text-align:center; color:var(--muted); font-size:0.78rem; margin:6px 0;">&mdash; OR TYPE YOUR OWN WORD (MAX 11 LETTERS) &mdash;</div>
+
+      <div class="row">
+        <input type="text" id="customWordInput" maxlength="11" placeholder="TYPE SECRET WORD..." oninput="validateCustomInput()">
+        <button class="btn" id="startCustomBtn" disabled onclick="startCustomRound()">Use Word</button>
+      </div>
+      <div class="validation-msg" id="customValidation">Type 2&ndash;11 letters (A&ndash;Z). Checks your exact 3D-printed tile counts live.</div>
+    </div>
+
+    <!-- Active Round Board -->
+    <div class="card hidden" id="boardCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <div>
+          <strong style="color:var(--yellow);" id="roundCategoryLabel">CATEGORY</strong>
+          <span style="color:var(--muted); font-size:0.82rem;" id="roundLengthLabel"> &bull; 0 Letters</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-dark" id="peekBtn" onclick="togglePeek()">Peek Word</button>
+          <button class="btn-dark" onclick="abortRound()">New Word</button>
+        </div>
+      </div>
+
+      <div id="roundResultBanner" class="status-banner hidden"></div>
+
+      <!-- 11-Slot Visual Rack -->
+      <div class="rack-bar" id="rackBar"></div>
+
+      <!-- 7-Piece Gallows Strike Tracker -->
+      <div class="strikes-box">
+        <div class="strikes-header">
+          <span><strong>7-Piece Gallows Strikes:</strong> <span id="strikeCount">0</span> / 7</span>
+          <button class="btn-dark" style="padding:4px 8px; font-size:0.75rem;" onclick="manualWrongGuess()">+1 Wrong Guess</button>
+        </div>
+        <div class="piece-pills" id="piecePills"></div>
+        <div class="next-piece-banner" id="nextPieceBanner">0 strikes &mdash; Gallows is empty!</div>
+      </div>
+
+      <!-- Letter Guessing / Tile Placement Pad -->
+      <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px; text-align:center;">
+        Tap a letter when guessed (number underneath = yellow tiles left in tray)
+      </div>
+      <div class="kbd-grid" id="kbdGrid"></div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: 300 WORD BANK -->
+  <div id="view-bank" class="hidden">
+    <div class="card">
+      <h2>300 Tile-Verified Words (All &le; 11 Letters)</h2>
+      <div class="row">
+        <select id="bankCatFilter" onchange="renderBank()">
+          <option value="Common Nouns">1. Common Nouns (100)</option>
+          <option value="Animals">2. Animals (100)</option>
+          <option value="Plants & Flowers">3. Plants &amp; Flowers (100)</option>
+        </select>
+        <input type="text" id="bankSearch" placeholder="Search word..." oninput="renderBank()">
+      </div>
+      <div class="row" style="justify-content:space-between; align-items:center;">
+        <span style="font-size:0.8rem; color:var(--muted);" id="playedStats">0 / 300 played</span>
+        <button class="btn-dark" onclick="resetPlayedWords()">Reset Played Checkmarks</button>
+      </div>
+      <div class="word-grid" id="wordGrid"></div>
+    </div>
+  </div>
+
+  <!-- VIEW 3: TILES & RULES -->
+  <div id="view-tiles" class="hidden">
+    <div class="card">
+      <h2>Physical Set &amp; Rules</h2>
+      <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">
+        Built specifically for your <strong>Hangman Ultimate Full Game Edition</strong> 3D print:
+      </p>
+      <ul style="font-size:0.86rem; padding-left:18px; line-height:1.55;">
+        <li><strong>11-Slot Standing Rack:</strong> Every word in this app is 11 letters or shorter so it always fits across your top rack.</li>
+        <li><strong>7-Piece Gallows (7 Strikes):</strong> Wrong guesses add pieces in exact build order: <strong>1. Rope &rarr; 2. Head &rarr; 3. Body &rarr; 4. Left Arm &rarr; 5. Right Arm &rarr; 6. Left Leg &rarr; 7. Right Leg</strong>.</li>
+        <li><strong>Exact Tile Inventory:</strong> A&times;4, B&times;2, C&times;2, D&times;2, E&times;3, F&times;2, G&times;2, H&times;2, I&times;4, J&times;2, K&times;2, L&times;2, M&times;2, N&times;2, O&times;4, P&times;2, Q&times;1, R&times;2, S&times;2, T&times;2, U&times;2, V&times;1, W&times;2, X&times;1, Y&times;2, Z&times;2.</li>
+        <li><strong>Install Offline:</strong> Open your hosted link in Safari (iPhone) or Chrome (Android) and tap <em>Add to Home Screen / Install App</em>.</li>
+      </ul>
+      <button class="btn-dark" style="width:100%;" onclick="resetScores()">Reset Win/Loss Scoreboard</button>
+    </div>
+  </div>
+</div>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+const TILE_INVENTORY = {
+  A:4, B:2, C:2, D:2, E:3, F:2, G:2, H:2, I:4, J:2,
+  K:2, L:2, M:2, N:2, O:4, P:2, Q:1, R:2, S:2, T:2,
+  U:2, V:1, W:2, X:1, Y:2, Z:2
+};
+
+const GALLOWS_PIECES = [
+  "1. Rope",
+  "2. Head",
+  "3. Body",
+  "4. L-Arm",
+  "5. R-Arm",
+  "6. L-Leg",
+  "7. R-Leg"
+];
+
+const WORD_DATA = {
+  "Common Nouns": ["AIRPLANE", "ANCHOR", "ANVIL", "APRON", "ARROW", "BACKPACK", "BALLOON", "BANJO", "BARREL", "BASKET", "BATTERY", "BEACON", "BICYCLE", "BLANKET", "BLENDER", "BOOKCASE", "BOTTLE", "BRACELET", "BRIDGE", "BROOM", "BUCKET", "BUTTON", "CABINET", "CAMERA", "CANDLE", "CANYON", "CARPET", "CASTLE", "CHISEL", "CLOCK", "CLOUD", "COMPASS", "COOKIE", "COUCH", "CRAYON", "CROWN", "CURTAIN", "CUSHION", "DIAMOND", "DOORBELL", "DRAWER", "DRUM", "ENVELOPE", "ERASER", "FEATHER", "FENCE", "FLASHLIGHT", "FOUNTAIN", "FURNACE", "GARAGE", "GARDEN", "GLACIER", "GLOBE", "GLOVE", "GUITAR", "HAMMER", "HARBOR", "HELMET", "HINGE", "ISLAND", "JACKET", "JIGSAW", "JOURNAL", "KETTLE", "KEYBOARD", "KITCHEN", "LADDER", "LANTERN", "LAPTOP", "LOCKET", "MAGNET", "MAILBOX", "MARBLE", "MATTRESS", "MICROSCOPE", "MITTEN", "MOUNTAIN", "NECKLACE", "NEEDLE", "NOTEBOOK", "PADDLE", "PAINTBRUSH", "PARACHUTE", "PASSPORT", "PENCIL", "PENDULUM", "PILLOW", "PITCHER", "POCKET", "POSTCARD", "PUZZLE", "PYRAMID", "QUILT", "RAINBOW", "ROCKET", "SANDWICH", "SHOVEL", "SUITCASE", "TELESCOPE", "UMBRELLA"],
+  "Animals": ["AARDVARK", "ALBATROSS", "ALLIGATOR", "ALPACA", "ANACONDA", "ANTELOPE", "ARMADILLO", "BABOON", "BADGER", "BARRACUDA", "BEAVER", "BEETLE", "BISON", "BOBCAT", "BUFFALO", "BUTTERFLY", "CAMEL", "CAPYBARA", "CARIBOU", "CATFISH", "CHAMELEON", "CHEETAH", "CHIMPANZEE", "CHIPMUNK", "COBRA", "COCKATOO", "CONDOR", "COUGAR", "COYOTE", "CRICKET", "CROCODILE", "DOLPHIN", "DONKEY", "DRAGONFLY", "DUCKLING", "EAGLE", "ELEPHANT", "FALCON", "FERRET", "FIREFLY", "FLAMINGO", "GAZELLE", "GECKO", "GIRAFFE", "GOLDFISH", "GOPHER", "GORILLA", "GRASSHOPPER", "HAMSTER", "HEDGEHOG", "HORNBILL", "HORNET", "HUMMINGBIRD", "HYENA", "IGUANA", "IMPALA", "JACKAL", "JAGUAR", "JELLYFISH", "KANGAROO", "KINGFISHER", "KOALA", "LADYBUG", "LEMUR", "LEOPARD", "LIZARD", "LLAMA", "LOBSTER", "MANATEE", "MANDRILL", "MEERKAT", "MONGOOSE", "MONKEY", "MOOSE", "MOSQUITO", "NARWHAL", "NIGHTINGALE", "OCTOPUS", "OPOSSUM", "ORANGUTAN", "OSTRICH", "OTTER", "PANTHER", "PARROT", "PEACOCK", "PELICAN", "PENGUIN", "PHEASANT", "PLATYPUS", "PORCUPINE", "RACCOON", "REINDEER", "RHINOCEROS", "SALAMANDER", "SCORPION", "SEAHORSE", "SQUIRREL", "STINGRAY", "TORTOISE", "WALRUS"],
+  "Plants & Flowers": ["ACACIA", "ACONITE", "AGAVE", "ALDER", "ALFALFA", "ALMOND", "ALOE", "AMARANTH", "AMARYLLIS", "ANEMONE", "APPLE", "APRICOT", "ARTICHOKE", "ASH", "ASPARAGUS", "ASPEN", "ASTER", "AVOCADO", "AZALEA", "BAMBOO", "BANANA", "BANYAN", "BARLEY", "BASIL", "BEGONIA", "BIRCH", "BLACKBERRY", "BORAGE", "BONSAI", "BROCCOLI", "BUCKEYE", "BUTTERCUP", "CACTUS", "CAMELLIA", "CARNATION", "CEDAR", "CELERY", "CHAMOMILE", "CHERRY", "CHESTNUT", "CHICORY", "CLOVER", "COCONUT", "COLUMBINE", "CORNFLOWER", "COTTONWOOD", "CROCUS", "CYCLAMEN", "CYPRESS", "DAFFODIL", "DAHLIA", "DAISY", "DANDELION", "DOGWOOD", "EDELWEISS", "ELM", "EUCALYPTUS", "FENNEL", "FERN", "FICUS", "FIG", "FORSYTHIA", "FOXGLOVE", "FUCHSIA", "GARDENIA", "GARLIC", "GERANIUM", "GINGER", "GINKGO", "GLADIOLUS", "GOLDENROD", "HAWTHORN", "HAZELNUT", "HEATHER", "HEMLOCK", "HIBISCUS", "HICKORY", "HOLLY", "HONEYSUCKLE", "HYACINTH", "HYDRANGEA", "IRIS", "IVY", "JASMINE", "JUNIPER", "LARCH", "LARKSPUR", "LAUREL", "LAVENDER", "LEMON", "LILAC", "LILY", "LOTUS", "MAGNOLIA", "MAHOGANY", "MAPLE", "MARIGOLD", "ORCHID", "PEONY", "SUNFLOWER"]
+};
+
+const PLAYED_KEY = "hangman_ult_played_v1";
+const SCORE_KEY = "hangman_ult_scores_v1";
+
+let state = {
+  secretWord: "",
+  category: "",
+  guessed: new Set(),
+  strikes: 0,
+  peek: false,
+  over: false
+};
+
+function getPlayed() {
+  try { return new Set(JSON.parse(localStorage.getItem(PLAYED_KEY) || "[]")); }
+  catch { return new Set(); }
+}
+function savePlayed(s) {
+  try { localStorage.setItem(PLAYED_KEY, JSON.stringify([...s])); } catch {}
+}
+function getScores() {
+  try { return JSON.parse(localStorage.getItem(SCORE_KEY) || '{"guesser":0,"maker":0}'); }
+  catch { return { guesser: 0, maker: 0 }; }
+}
+function saveScores(sc) {
+  try { localStorage.setItem(SCORE_KEY, JSON.stringify(sc)); } catch {}
+  updateScoreUI();
+}
+function updateScoreUI() {
+  const sc = getScores();
+  document.getElementById("scoreGuesser").textContent = sc.guesser;
+  document.getElementById("scoreMaker").textContent = sc.maker;
+}
+
+function showView(view, btn) {
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  ["play", "bank", "tiles"].forEach(v => {
+    document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
+  });
+  if (view === "bank") renderBank();
+}
+
+function checkWordTiles(word) {
+  if (word.length < 2) return { ok: false, msg: "Enter at least 2 letters." };
+  if (word.length > 11) return { ok: false, msg: "Too long! Your board rack holds 11 letters max." };
+  if (!/^[A-Z]+$/.test(word)) return { ok: false, msg: "Letters A–Z only (no spaces or numbers)." };
+  const counts = {};
+  for (const ch of word) counts[ch] = (counts[ch] || 0) + 1;
+  for (const [ch, cnt] of Object.entries(counts)) {
+    if (cnt > (TILE_INVENTORY[ch] || 0)) {
+      return { ok: false, msg: `Not enough '${ch}' tiles! You have ${TILE_INVENTORY[ch] || 0}, word needs ${cnt}.` };
+    }
+  }
+  return { ok: true, msg: `Valid! Fits 11-slot rack (${word.length} letters) & matches your tiles.` };
+}
+
+function validateCustomInput() {
+  const input = document.getElementById("customWordInput");
+  const clean = input.value.toUpperCase().replace(/[^A-Z]/g, "");
+  input.value = clean;
+  const res = checkWordTiles(clean);
+  const msgEl = document.getElementById("customValidation");
+  const btn = document.getElementById("startCustomBtn");
+  msgEl.textContent = clean ? res.msg : "Type 2–11 letters (A–Z). Checks your exact 3D-printed tile counts live.";
+  msgEl.className = "validation-msg" + (clean ? (res.ok ? " ok" : " err") : "");
+  btn.disabled = !res.ok;
+}
+
+function startRandomRound() {
+  const catChoice = document.getElementById("catSelect").value;
+  const played = getPlayed();
+  let pool = [];
+  Object.entries(WORD_DATA).forEach(([cat, words]) => {
+    if (catChoice !== "ALL" && catChoice !== cat) return;
+    words.forEach(w => {
+      if (!played.has(cat + ":" + w)) pool.push({ cat, word: w });
+    });
+  });
+  if (pool.length === 0) {
+    alert("All words in that category have been played! Resetting checkmarks.");
+    resetPlayedWords();
+    return;
+  }
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  played.add(pick.cat + ":" + pick.word);
+  savePlayed(played);
+  beginRound(pick.word, pick.cat);
+}
+
+function startCustomRound() {
+  const word = document.getElementById("customWordInput").value.trim().toUpperCase();
+  const res = checkWordTiles(word);
+  if (!res.ok) return;
+  document.getElementById("customWordInput").value = "";
+  validateCustomInput();
+  beginRound(word, "Custom Word");
+}
+
+function beginRound(word, category) {
+  state = {
+    secretWord: word,
+    category: category,
+    guessed: new Set(),
+    strikes: 0,
+    peek: false,
+    over: false
+  };
+  document.getElementById("setupCard").classList.add("hidden");
+  document.getElementById("boardCard").classList.remove("hidden");
+  document.getElementById("roundResultBanner").classList.add("hidden");
+  document.getElementById("peekBtn").textContent = "Peek Word";
+  renderRound();
+}
+
+function abortRound() {
+  document.getElementById("boardCard").classList.add("hidden");
+  document.getElementById("setupCard").classList.remove("hidden");
+}
+
+function togglePeek() {
+  state.peek = !state.peek;
+  document.getElementById("peekBtn").textContent = state.peek ? "Hide Word" : "Peek Word";
+  renderRound();
+}
+
+function guessLetter(ch) {
+  if (state.over || state.guessed.has(ch)) return;
+  state.guessed.add(ch);
+  if (!state.secretWord.includes(ch)) {
+    state.strikes = Math.min(7, state.strikes + 1);
+  }
+  checkWinLoss();
+  renderRound();
+}
+
+function manualWrongGuess() {
+  if (state.over) return;
+  state.strikes = Math.min(7, state.strikes + 1);
+  checkWinLoss();
+  renderRound();
+}
+
+function checkWinLoss() {
+  const allRevealed = [...state.secretWord].every(ch => state.guessed.has(ch));
+  const banner = document.getElementById("roundResultBanner");
+  const sc = getScores();
+
+  if (allRevealed) {
+    state.over = true;
+    state.peek = true;
+    sc.guesser += 1;
+    saveScores(sc);
+    banner.textContent = `DETECTIVE WINS! Word: ${state.secretWord}`;
+    banner.className = "status-banner win";
+    banner.classList.remove("hidden");
+  } else if (state.strikes >= 7) {
+    state.over = true;
+    state.peek = true;
+    sc.maker += 1;
+    saveScores(sc);
+    banner.textContent = `GALLOWS COMPLETE! Word was: ${state.secretWord}`;
+    banner.className = "status-banner lose";
+    banner.classList.remove("hidden");
+  }
+}
+
+function renderRound() {
+  document.getElementById("roundCategoryLabel").textContent = state.category.toUpperCase();
+  document.getElementById("roundLengthLabel").textContent = ` • ${state.secretWord.length} Letters`;
+
+  // Render rack
+  const rack = document.getElementById("rackBar");
+  rack.innerHTML = "";
+  [...state.secretWord].forEach(ch => {
+    const div = document.createElement("div");
+    const isHit = state.guessed.has(ch);
+    if (isHit) {
+      div.className = "rack-slot filled";
+      div.textContent = ch;
+    } else if (state.peek) {
+      div.className = "rack-slot secret-peek";
+      div.textContent = ch;
+    } else {
+      div.className = "rack-slot";
+      div.textContent = "";
+    }
+    rack.appendChild(div);
+  });
+
+  // Render 7-piece gallows
+  document.getElementById("strikeCount").textContent = state.strikes;
+  const pills = document.getElementById("piecePills");
+  pills.innerHTML = "";
+  GALLOWS_PIECES.forEach((label, idx) => {
+    const d = document.createElement("div");
+    d.className = "piece-pill" + (idx < state.strikes ? " active" : "");
+    d.textContent = label;
+    pills.appendChild(d);
+  });
+
+  const nextBanner = document.getElementById("nextPieceBanner");
+  if (state.strikes === 0) {
+    nextBanner.textContent = "0 strikes — Gallows is empty!";
+  } else if (state.strikes < 7) {
+    nextBanner.textContent = `Latest piece added: ${GALLOWS_PIECES[state.strikes - 1]} (${7 - state.strikes} left)`;
+  } else {
+    nextBanner.textContent = "All 7 pieces attached (7. R-Leg)!";
+  }
+
+  // Render keyboard & remaining yellow tile counts
+  const usedCounts = {};
+  [...state.secretWord].forEach(ch => {
+    if (state.guessed.has(ch)) usedCounts[ch] = (usedCounts[ch] || 0) + 1;
+  });
+
+  const kbd = document.getElementById("kbdGrid");
+  kbd.innerHTML = "";
+  Object.keys(TILE_INVENTORY).forEach(ch => {
+    const btn = document.createElement("button");
+    const isGuessed = state.guessed.has(ch);
+    const inWord = state.secretWord.includes(ch);
+    btn.className = "key-btn" + (isGuessed ? (inWord ? " hit" : " miss") : "");
+    const rem = TILE_INVENTORY[ch] - (usedCounts[ch] || 0);
+    btn.innerHTML = `<span>${ch}</span><small>${rem}/${TILE_INVENTORY[ch]}</small>`;
+    btn.onclick = () => guessLetter(ch);
+    kbd.appendChild(btn);
+  });
+}
+
+function renderBank() {
+  const cat = document.getElementById("bankCatFilter").value;
+  const q = document.getElementById("bankSearch").value.trim().toUpperCase();
+  const played = getPlayed();
+  const grid = document.getElementById("wordGrid");
+  grid.innerHTML = "";
+
+  document.getElementById("playedStats").textContent = `${played.size} / 300 played`;
+
+  WORD_DATA[cat].forEach((word, idx) => {
+    if (q && !word.includes(q)) return;
+    const key = cat + ":" + word;
+    const isPlayed = played.has(key);
+    const div = document.createElement("div");
+    div.className = "word-chip" + (isPlayed ? " played" : "");
+    div.innerHTML = `<span><span class="num">${String(idx + 1).padStart(2, "0")}.</span>${word}</span><span>${isPlayed ? "✓" : ""}</span>`;
+    div.onclick = () => {
+      const p = getPlayed();
+      if (p.has(key)) p.delete(key); else p.add(key);
+      savePlayed(p);
+      renderBank();
+    };
+    grid.appendChild(div);
+  });
+}
+
+function resetPlayedWords() {
+  savePlayed(new Set());
+  renderBank();
+}
+
+function resetScores() {
+  saveScores({ guesser: 0, maker: 0 });
+}
+
+updateScoreUI();
+</script>
+</body>
+</html>

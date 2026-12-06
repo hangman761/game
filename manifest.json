@@ -1,0 +1,18 @@
+{
+  "name": "Hangman Ultimate Companion",
+  "short_name": "Hangman",
+  "description": "300-word tile-verified companion and pass-and-play referee for the 11-slot, 7-piece 3D printed Hangman set.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d0f12",
+  "theme_color": "#facc15",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23111317%22/%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22464%22%20height%3D%22464%22%20rx%3D%2276%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2214%22/%3E%0A%20%20%3Cpath%20d%3D%22M130%20410%20H270%20M185%20410%20V110%20H335%20V165%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M185%20170%20L245%20110%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ccircle%20cx%3D%22335%22%20cy%3D%22198%22%20r%3D%2230%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Crect%20x%3D%22315%22%20y%3D%22234%22%20width%3D%2240%22%20height%3D%2272%22%20rx%3D%2214%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Cpath%20d%3D%22M312%20248%20L282%20292%20M358%20248%20L388%20292%20M324%20306%20L310%20364%20M346%20306%20L360%20364%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%0A%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
