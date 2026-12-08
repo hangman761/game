@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Hangman">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23111317%22/%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22464%22%20height%3D%22464%22%20rx%3D%2276%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2214%22/%3E%0A%20%20%3Cpath%20d%3D%22M130%20410%20H270%20M185%20410%20V110%20H335%20V165%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M185%20170%20L245%20110%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ccircle%20cx%3D%22335%22%20cy%3D%22198%22%20r%3D%2230%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Crect%20x%3D%22315%22%20y%3D%22234%22%20width%3D%2240%22%20height%3D%2272%22%20rx%3D%2214%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Cpath%20d%3D%22M312%20248%20L282%20292%20M358%20248%20L388%20292%20M324%20306%20L310%20364%20M346%20306%20L360%20364%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%0A%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23111317%22/%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22464%22%20height%3D%22464%22%20rx%3D%2276%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2214%22/%3E%0A%20%20%3Cpath%20d%3D%22M130%20410%20H270%20M185%20410%20V110%20H335%20V165%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M185%20170%20L245%20110%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ccircle%20cx%3D%22335%22%20cy%3D%22198%22%20r%3D%2230%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Crect%20x%3D%22315%22%20y%3D%22234%22%20width%3D%2240%22%20height%3D%2272%22%20rx%3D%2214%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Cpath%20d%3D%22M312%20248%20L282%20292%20M358%20248%20L388%20292%20M324%20306%20L310%20364%20M346%20306%20L360%20364%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%0A%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23111317%22/%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22464%22%20height%3D%22464%22%20rx%3D%2276%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2214%22/%3E%0A%20%20%3Cpath%20d%3D%22M130%20410%20H270%20M185%20410%20V110%20H335%20V165%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M185%20170%20L245%20110%22%20fill%3D%22none%20%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ccircle%20cx%3D%22335%22%20cy%3D%22198%22%20r%3D%2230%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Crect%20x%3D%22315%22%20y%3D%22234%22%20width%3D%2240%20%22%20height%3D%2272%22%20rx%3D%2214%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Cpath%20d%3D%22M312%20248%20L282%20292%20M358%20248%20L388%20292%20M324%20306%20L310%20364%20M346%20306%20L360%20364%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%0A%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23111317%22/%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22464%22%20height%3D%22464%22%20rx%3D%2276%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2214%22/%3E%0A%20%20%3Cpath%20d%3D%22M130%20410%20H270%20M185%20410%20V110%20H335%20V165%22%20fill%3D%22none%20%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M185%20170%20L245%20110%22%20fill%3D%22none%20%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2222%20%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ccircle%20cx%3D%22335%22%20cy%3D%22198%22%20r%3D%2230%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Crect%20x%3D%22315%22%20y%3D%22234%22%20width%3D%2240%20%22%20height%3D%2272%22%20rx%3D%2214%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Cpath%20d%3D%22M312%20248%20L282%20292%20M358%20248%20L388%20292%20M324%20306%20L310%20364%20M346%20306%20L360%20364%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%0A%3C/svg%3E">
 <title>Hangman Ultimate Companion</title>
 <style>
   :root {
@@ -420,7 +420,7 @@
 <div class="container">
   <div class="nav-tabs">
     <button class="nav-btn active" onclick="showView('play', this)">Play Round</button>
-    <button class="nav-btn" onclick="showView('bank', this)">300 Word Bank</button>
+    <button class="nav-btn" onclick="showView('bank', this)">500 Word Bank</button>
     <button class="nav-btn" onclick="showView('tiles', this)">Scores &amp; Rules</button>
   </div>
 
@@ -450,11 +450,18 @@
     <div class="card" id="setupCard">
       <h2>2. Word Maker Picks Secret Word</h2>
       <div class="row">
-        <select id="catSelect">
-          <option value="ALL">All Categories (300 Words)</option>
+        <select id="catSelect" onchange="syncLengthFilterVisibility()">
+          <option value="ALL">All Categories (500 Words)</option>
           <option value="Common Nouns">Common Nouns (100)</option>
           <option value="Animals">Animals (100)</option>
           <option value="Plants & Flowers">Plants &amp; Flowers (100)</option>
+          <option value="Christian">Christian (200)</option>
+        </select>
+        <select id="christianLenSelect" class="hidden" aria-label="Christian word length">
+          <option value="ALL">All Christian (200)</option>
+          <option value="short">Short: 4–5 Letters (50)</option>
+          <option value="medium">Medium: 6–8 Letters (50)</option>
+          <option value="long">Long: 9–11 Letters (100)</option>
         </select>
         <button class="btn" onclick="startRandomRound()">Random Unplayed Word</button>
       </div>
@@ -510,20 +517,27 @@
     </div>
   </div>
 
-  <!-- VIEW 2: 300 WORD BANK -->
+  <!-- VIEW 2: 500 WORD BANK -->
   <div id="view-bank" class="hidden">
     <div class="card">
-      <h2>300 Tile-Verified Words (All &le; 11 Letters)</h2>
+      <h2>500 Tile-Verified Words (All &le; 11 Letters)</h2>
       <div class="row">
-        <select id="bankCatFilter" onchange="renderBank()">
+        <select id="bankCatFilter" onchange="syncLengthFilterVisibility(); renderBank();">
           <option value="Common Nouns">1. Common Nouns (100)</option>
           <option value="Animals">2. Animals (100)</option>
           <option value="Plants & Flowers">3. Plants &amp; Flowers (100)</option>
+          <option value="Christian">4. Christian (200)</option>
+        </select>
+        <select id="bankChristianLenFilter" class="hidden" onchange="renderBank()" aria-label="Filter Christian words by length">
+          <option value="ALL">All Lengths (200)</option>
+          <option value="short">Short: 4–5 Letters (50)</option>
+          <option value="medium">Medium: 6–8 Letters (50)</option>
+          <option value="long">Long: 9–11 Letters (100)</option>
         </select>
         <input type="text" class="upper" id="bankSearch" placeholder="Search word..." oninput="renderBank()">
       </div>
       <div class="row" style="justify-content:space-between; align-items:center;">
-        <span style="font-size:0.8rem; color:var(--muted);" id="playedStats">0 / 300 played</span>
+        <span style="font-size:0.8rem; color:var(--muted);" id="playedStats">0 / 500 played</span>
         <button class="btn-dark" onclick="resetPlayedWords()">Reset Played Checkmarks</button>
       </div>
       <div class="word-grid" id="wordGrid"></div>
@@ -570,11 +584,58 @@ const GALLOWS_PIECES = [
 const WORD_DATA = {
   "Common Nouns": ["AIRPLANE", "ANCHOR", "ANVIL", "APRON", "ARROW", "BACKPACK", "BALLOON", "BANJO", "BARREL", "BASKET", "BATTERY", "BEACON", "BICYCLE", "BLANKET", "BLENDER", "BOOKCASE", "BOTTLE", "BRACELET", "BRIDGE", "BROOM", "BUCKET", "BUTTON", "CABINET", "CAMERA", "CANDLE", "CANYON", "CARPET", "CASTLE", "CHISEL", "CLOCK", "CLOUD", "COMPASS", "COOKIE", "COUCH", "CRAYON", "CROWN", "CURTAIN", "CUSHION", "DIAMOND", "DOORBELL", "DRAWER", "DRUM", "ENVELOPE", "ERASER", "FEATHER", "FENCE", "FLASHLIGHT", "FOUNTAIN", "FURNACE", "GARAGE", "GARDEN", "GLACIER", "GLOBE", "GLOVE", "GUITAR", "HAMMER", "HARBOR", "HELMET", "HINGE", "ISLAND", "JACKET", "JIGSAW", "JOURNAL", "KETTLE", "KEYBOARD", "KITCHEN", "LADDER", "LANTERN", "LAPTOP", "LOCKET", "MAGNET", "MAILBOX", "MARBLE", "MATTRESS", "MICROSCOPE", "MITTEN", "MOUNTAIN", "NECKLACE", "NEEDLE", "NOTEBOOK", "PADDLE", "PAINTBRUSH", "PARACHUTE", "PASSPORT", "PENCIL", "PENDULUM", "PILLOW", "PITCHER", "POCKET", "POSTCARD", "PUZZLE", "PYRAMID", "QUILT", "RAINBOW", "ROCKET", "SANDWICH", "SHOVEL", "SUITCASE", "TELESCOPE", "UMBRELLA"],
   "Animals": ["AARDVARK", "ALBATROSS", "ALLIGATOR", "ALPACA", "ANACONDA", "ANTELOPE", "ARMADILLO", "BABOON", "BADGER", "BARRACUDA", "BEAVER", "BEETLE", "BISON", "BOBCAT", "BUFFALO", "BUTTERFLY", "CAMEL", "CAPYBARA", "CARIBOU", "CATFISH", "CHAMELEON", "CHEETAH", "CHIMPANZEE", "CHIPMUNK", "COBRA", "COCKATOO", "CONDOR", "COUGAR", "COYOTE", "CRICKET", "CROCODILE", "DOLPHIN", "DONKEY", "DRAGONFLY", "DUCKLING", "EAGLE", "ELEPHANT", "FALCON", "FERRET", "FIREFLY", "FLAMINGO", "GAZELLE", "GECKO", "GIRAFFE", "GOLDFISH", "GOPHER", "GORILLA", "GRASSHOPPER", "HAMSTER", "HEDGEHOG", "HORNBILL", "HORNET", "HUMMINGBIRD", "HYENA", "IGUANA", "IMPALA", "JACKAL", "JAGUAR", "JELLYFISH", "KANGAROO", "KINGFISHER", "KOALA", "LADYBUG", "LEMUR", "LEOPARD", "LIZARD", "LLAMA", "LOBSTER", "MANATEE", "MANDRILL", "MEERKAT", "MONGOOSE", "MONKEY", "MOOSE", "MOSQUITO", "NARWHAL", "NIGHTINGALE", "OCTOPUS", "OPOSSUM", "ORANGUTAN", "OSTRICH", "OTTER", "PANTHER", "PARROT", "PEACOCK", "PELICAN", "PENGUIN", "PHEASANT", "PLATYPUS", "PORCUPINE", "RACCOON", "REINDEER", "RHINOCEROS", "SALAMANDER", "SCORPION", "SEAHORSE", "SQUIRREL", "STINGRAY", "TORTOISE", "WALRUS"],
-  "Plants & Flowers": ["ACACIA", "ACONITE", "AGAVE", "ALDER", "ALFALFA", "ALMOND", "ALOE", "AMARANTH", "AMARYLLIS", "ANEMONE", "APPLE", "APRICOT", "ARTICHOKE", "ASH", "ASPARAGUS", "ASPEN", "ASTER", "AVOCADO", "AZALEA", "BAMBOO", "BANANA", "BANYAN", "BARLEY", "BASIL", "BEGONIA", "BIRCH", "BLACKBERRY", "BORAGE", "BONSAI", "BROCCOLI", "BUCKEYE", "BUTTERCUP", "CACTUS", "CAMELLIA", "CARNATION", "CEDAR", "CELERY", "CHAMOMILE", "CHERRY", "CHESTNUT", "CHICORY", "CLOVER", "COCONUT", "COLUMBINE", "CORNFLOWER", "COTTONWOOD", "CROCUS", "CYCLAMEN", "CYPRESS", "DAFFODIL", "DAHLIA", "DAISY", "DANDELION", "DOGWOOD", "EDELWEISS", "ELM", "EUCALYPTUS", "FENNEL", "FERN", "FICUS", "FIG", "FORSYTHIA", "FOXGLOVE", "FUCHSIA", "GARDENIA", "GARLIC", "GERANIUM", "GINGER", "GINKGO", "GLADIOLUS", "GOLDENROD", "HAWTHORN", "HAZELNUT", "HEATHER", "HEMLOCK", "HIBISCUS", "HICKORY", "HOLLY", "HONEYSUCKLE", "HYACINTH", "HYDRANGEA", "IRIS", "IVY", "JASMINE", "JUNIPER", "LARCH", "LARKSPUR", "LAUREL", "LAVENDER", "LEMON", "LILAC", "LILY", "LOTUS", "MAGNOLIA", "MAHOGANY", "MAPLE", "MARIGOLD", "ORCHID", "PEONY", "SUNFLOWER"]
+  "Plants & Flowers": ["ACACIA", "ACONITE", "AGAVE", "ALDER", "ALFALFA", "ALMOND", "ALOE", "AMARANTH", "AMARYLLIS", "ANEMONE", "APPLE", "APRICOT", "ARTICHOKE", "ASH", "ASPARAGUS", "ASPEN", "ASTER", "AVOCADO", "AZALEA", "BAMBOO", "BANANA", "BANYAN", "BARLEY", "BASIL", "BEGONIA", "BIRCH", "BLACKBERRY", "BORAGE", "BONSAI", "BROCCOLI", "BUCKEYE", "BUTTERCUP", "CACTUS", "CAMELLIA", "CARNATION", "CEDAR", "CELERY", "CHAMOMILE", "CHERRY", "CHESTNUT", "CHICORY", "CLOVER", "COCONUT", "COLUMBINE", "CORNFLOWER", "COTTONWOOD", "CROCUS", "CYCLAMEN", "CYPRESS", "DAFFODIL", "DAHLIA", "DAISY", "DANDELION", "DOGWOOD", "EDELWEISS", "ELM", "EUCALYPTUS", "FENNEL", "FERN", "FICUS", "FIG", "FORSYTHIA", "FOXGLOVE", "FUCHSIA", "GARDENIA", "GARLIC", "GERANIUM", "GINGER", "GINKGO", "GLADIOLUS", "GOLDENROD", "HAWTHORN", "HAZELNUT", "HEATHER", "HEMLOCK", "HIBISCUS", "HICKORY", "HOLLY", "HONEYSUCKLE", "HYACINTH", "HYDRANGEA", "IRIS", "IVY", "JASMINE", "JUNIPER", "LARCH", "LARKSPUR", "LAUREL", "LAVENDER", "LEMON", "LILAC", "LILY", "LOTUS", "MAGNOLIA", "MAHOGANY", "MAPLE", "MARIGOLD", "ORCHID", "PEONY", "SUNFLOWER"],
+  "Christian": [
+    "FAITH", "HOPE", "GRACE", "MERCY", "PSALM", "PRAY", "MOSES", "DAVID", "RUTH", "PAUL",
+    "PETER", "EDEN", "SINAI", "ZION", "CROSS", "ALTAR", "DOVE", "FISH", "BELL", "SOUL",
+    "LAMB", "KING", "LORD", "LIGHT", "TRUTH", "PEACE", "GLORY", "FAVOR", "BOAZ", "CAIN",
+    "ABEL", "NOAH", "JONAH", "ISAAC", "JACOB", "JUDAS", "SIMON", "LUKE", "MARK", "JOHN",
+    "AMOS", "HOSEA", "JOEL", "MICAH", "NAHUM", "JAMES", "JUDE", "SILAS", "LYDIA", "SARAH",
+    "REWARD", "SHIELD", "HELMET", "GIRDLE", "SANDAL", "MANTLE", "CURTAIN", "TEMPLE", "PRIEST", "LEVITE",
+    "PROPHET", "APOSTLE", "MARTYR", "CHERUB", "SERAPH", "THRONE", "INCENSE", "CENSER", "CHALICE", "LOCUST",
+    "DONKEY", "CHARIOT", "DESERT", "VALLEY", "SPRING", "GARDEN", "BRANCH", "HARVEST", "REAPER", "SHEPHERD",
+    "PASTURE", "SILVER", "BRONZE", "JASPER", "SAPPHIRE", "EMERALD", "SPIRIT", "COURAGE", "HUMILITY", "BAPTISM",
+    "GOSPEL", "PREACH", "WORSHIP", "ABRAHAM", "ESTHER", "SOLOMON", "NAZARETH", "JORDAN", "ELISHA", "ISAIAH",
+    "SCRIPTURE", "COMMUNION", "EUCHARIST", "BEERSHEBA", "PHILISTIA", "ATONEMENT", "SACRIFICE", "REDEMPTION", "JERUSALEM", "GETHSEMANE",
+    "DEUTERONOMY", "SANCTUARY", "BETHLEHEM", "LEVITICUS", "GALATIANS", "EPHESIANS", "ZEPHANIAH", "ZECHARIAH", "BEATITUDES", "DISCIPLES",
+    "ASCENSION", "PENTECOST", "BAPTISMAL", "CATECHISM", "BENEDICTION", "MEDITATION", "OBEDIENCE", "TEMPERANCE", "FELLOWSHIP", "EVANGELISM",
+    "MISSIONARY", "MARTYRDOM", "CHRONICLES", "APOCALYPSE", "PENTATEUCH", "SEPTUAGINT", "PENTECOSTAL", "ORTHODOXY", "CATHOLICITY", "APOSTOLIC",
+    "ABRAHAMIC", "SOLOMONIC", "MESSIANIC", "PROPHETIC", "SCRIPTURAL", "LITURGICAL", "CHARISMATIC", "METHODIST", "EPISCOPAL", "CALVINIST",
+    "WALDENSES", "REFORMATION", "OMNIPOTENCE", "OMNISCIENCE", "IMMORTALITY", "SOVEREIGNTY", "CONVERSION", "REPENTANCE", "CONTRITION", "PENITENCE",
+    "ABSOLUTION", "EXPIATION", "TABERNACLE", "SYNAGOGUE", "CANDLESTICK", "GENTLENESS", "SELFCONTROL", "CHRISTENDOM", "BETHSAIDA", "CAPERNAUM",
+    "NAZARENES", "PHARISEES", "SADDUCEES", "SANHEDRIN", "CANONICAL", "DOGMATICS", "MISSIOLOGY", "ECCLESIAL", "EPIPHANIC", "BAPTISMALLY",
+    "PENTECOSTS", "SABBATICAL", "SHEPHERDS", "STEADFAST", "ABUNDANCE", "DELIVERANCE", "SALVATION", "SANCTIFIED", "JUSTIFIED", "GLORIFIED",
+    "ORDINATION", "DEDICATION", "DISCERNMENT", "MIRACULOUS", "ETERNALLY", "EVERLASTING", "COMFORTER", "COUNSELOR", "HIGHPRIEST", "LIVINGWATER"
+  ]
 };
 
+const TOTAL_WORDS = Object.values(WORD_DATA).reduce((sum, arr) => sum + arr.length, 0);
 const PLAYED_KEY = "hangman_ult_played_v2";
 const SESSION_KEY = "hangman_ult_session_v2";
+
+function matchesChristianLength(word, lenTier) {
+  if (!lenTier || lenTier === "ALL") return true;
+  if (lenTier === "short") return word.length >= 4 && word.length <= 5;
+  if (lenTier === "medium") return word.length >= 6 && word.length <= 8;
+  if (lenTier === "long") return word.length >= 9 && word.length <= 11;
+  return true;
+}
+
+function getFilteredWords(cat, lenTier = "ALL") {
+  const list = WORD_DATA[cat] || [];
+  if (cat === "Christian") {
+    return list.filter(w => matchesChristianLength(w, lenTier));
+  }
+  return list;
+}
+
+function syncLengthFilterVisibility() {
+  const playCat = document.getElementById("catSelect").value;
+  document.getElementById("christianLenSelect").classList.toggle("hidden", playCat !== "Christian");
+
+  const bankCat = document.getElementById("bankCatFilter").value;
+  document.getElementById("bankChristianLenFilter").classList.toggle("hidden", bankCat !== "Christian");
+}
 
 function loadSession() {
   try {
@@ -651,7 +712,6 @@ function renderPlayersUI() {
     tagsEl.appendChild(span);
   });
 
-  // Header score summary
   const hdr = document.getElementById("headerScoreText");
   if (session.mode === "coop") {
     hdr.innerHTML = `Word Maker: <strong>${session.makerScore}</strong> | Team: <strong>${session.teamScore}</strong>`;
@@ -662,7 +722,6 @@ function renderPlayersUI() {
     hdr.innerHTML = `Maker: <strong>${session.makerScore}</strong> | Lead: <strong>${topDet.name} (${topDet.score})</strong>`;
   }
 
-  // Scoreboard table in tab 3
   const tbl = document.getElementById("scoreTable");
   let rows = `<tr><th>Player / Role</th><th>Wins</th></tr>
     <tr><td><strong>Word Maker</strong></td><td><strong>${session.makerScore}</strong></td></tr>`;
@@ -695,6 +754,7 @@ function showView(view, btn) {
   ["play", "bank", "tiles"].forEach(v => {
     document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
   });
+  syncLengthFilterVisibility();
   if (view === "bank") renderBank();
   if (view === "tiles") renderPlayersUI();
 }
@@ -727,23 +787,38 @@ function validateCustomInput() {
 
 function startRandomRound() {
   const catChoice = document.getElementById("catSelect").value;
+  const lenChoice = document.getElementById("christianLenSelect").value;
   const played = getPlayed();
   let pool = [];
-  Object.entries(WORD_DATA).forEach(([cat, words]) => {
+
+  Object.keys(WORD_DATA).forEach(cat => {
     if (catChoice !== "ALL" && catChoice !== cat) return;
-    words.forEach(w => {
-      if (!played.has(cat + ":" + w)) pool.push({ cat, word: w });
+    const tierForCat = cat === "Christian" ? lenChoice : "ALL";
+    getFilteredWords(cat, tierForCat).forEach(w => {
+      if (!played.has(cat + ":" + w)) pool.push({ cat, word: w, tierForCat });
     });
   });
+
   if (pool.length === 0) {
-    alert("All words in that category have been played! Resetting checkmarks.");
+    alert("All words in that selection have been played! Resetting checkmarks.");
     resetPlayedWords();
     return;
   }
+
   const pick = pool[Math.floor(Math.random() * pool.length)];
   played.add(pick.cat + ":" + pick.word);
   savePlayed(played);
-  beginRound(pick.word, pick.cat);
+
+  const lenLabels = {
+    short: "Christian • Short (4–5)",
+    medium: "Christian • Medium (6–8)",
+    long: "Christian • Long (9–11)"
+  };
+  const label = (pick.cat === "Christian" && pick.tierForCat !== "ALL")
+    ? lenLabels[pick.tierForCat]
+    : pick.cat;
+
+  beginRound(pick.word, label);
 }
 
 function startCustomRound() {
@@ -803,10 +878,8 @@ function guessLetter(ch) {
   const finished = checkWinLoss();
   if (!finished && session.detectives.length > 1) {
     if (session.mode === "coop") {
-      // Rotate turns around the team on every guess
       state.turnIndex = (state.turnIndex + 1) % session.detectives.length;
     } else if (!isHit) {
-      // Hot-seat: keep turn on a hit, advance to next detective on a miss
       state.turnIndex = (state.turnIndex + 1) % session.detectives.length;
     }
   }
@@ -859,7 +932,6 @@ function renderRound() {
   document.getElementById("roundCategoryLabel").textContent = state.category.toUpperCase();
   document.getElementById("roundLengthLabel").textContent = ` • ${state.secretWord.length} Letters`;
 
-  // Active turn banner
   const turnBanner = document.getElementById("turnBanner");
   const turnText = document.getElementById("turnBannerText");
   const nextBtn = document.getElementById("nextTurnBtn");
@@ -873,7 +945,6 @@ function renderRound() {
     nextBtn.classList.toggle("hidden", session.detectives.length <= 1);
   }
 
-  // Render rack
   const rack = document.getElementById("rackBar");
   rack.innerHTML = "";
   [...state.secretWord].forEach(ch => {
@@ -892,7 +963,6 @@ function renderRound() {
     rack.appendChild(div);
   });
 
-  // Render 7-piece gallows
   document.getElementById("strikeCount").textContent = state.strikes;
   const pills = document.getElementById("piecePills");
   pills.innerHTML = "";
@@ -912,7 +982,6 @@ function renderRound() {
     nextBanner.textContent = "All 7 pieces attached (7. R-Leg)!";
   }
 
-  // Render keyboard & remaining yellow tile counts
   const usedCounts = {};
   [...state.secretWord].forEach(ch => {
     if (state.guessed.has(ch)) usedCounts[ch] = (usedCounts[ch] || 0) + 1;
@@ -934,14 +1003,16 @@ function renderRound() {
 
 function renderBank() {
   const cat = document.getElementById("bankCatFilter").value;
+  const lenTier = document.getElementById("bankChristianLenFilter").value;
   const q = document.getElementById("bankSearch").value.trim().toUpperCase();
   const played = getPlayed();
   const grid = document.getElementById("wordGrid");
   grid.innerHTML = "";
 
-  document.getElementById("playedStats").textContent = `${played.size} / 300 played`;
+  const words = getFilteredWords(cat, lenTier);
+  document.getElementById("playedStats").textContent = `${played.size} / ${TOTAL_WORDS} played • Showing ${words.length} in view`;
 
-  WORD_DATA[cat].forEach((word, idx) => {
+  words.forEach((word, idx) => {
     if (q && !word.includes(q)) return;
     const key = cat + ":" + word;
     const isPlayed = played.has(key);
@@ -963,6 +1034,7 @@ function resetPlayedWords() {
   renderBank();
 }
 
+syncLengthFilterVisibility();
 renderPlayersUI();
 </script>
 </body>
