@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Hangman">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23111317%22/%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22464%22%20height%3D%22464%22%20rx%3D%2276%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2214%22/%3E%0A%20%20%3Cpath%20d%3D%22M130%20410%20H270%20M185%20410%20V110%20H335%20V165%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M185%20170%20L245%20110%22%20fill%3D%22none%20%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ccircle%20cx%3D%22335%22%20cy%3D%22198%22%20r%3D%2230%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Crect%20x%3D%22315%22%20y%3D%22234%22%20width%3D%2240%20%22%20height%3D%2272%22%20rx%3D%2214%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Cpath%20d%3D%22M312%20248%20L282%20292%20M358%20248%20L388%20292%20M324%20306%20L310%20364%20M346%20306%20L360%20364%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%0A%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23111317%22/%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22464%22%20height%3D%22464%22%20rx%3D%2276%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2214%22/%3E%0A%20%20%3Cpath%20d%3D%22M130%20410%20H270%20M185%20410%20V110%20H335%20V165%22%20fill%3D%22none%20%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M185%20170%20L245%20110%22%20fill%3D%22none%20%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2222%20%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ccircle%20cx%3D%22335%22%20cy%3D%22198%22%20r%3D%2230%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Crect%20x%3D%22315%22%20y%3D%22234%22%20width%3D%2240%20%22%20height%3D%2272%22%20rx%3D%2214%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Cpath%20d%3D%22M312%20248%20L282%20292%20M358%20248%20L388%20292%20M324%20306%20L310%20364%20M346%20306%20L360%20364%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%0A%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23111317%22/%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22464%22%20height%3D%22464%22%20rx%3D%2276%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2214%22/%3E%0A%20%20%3Cpath%20d%3D%22M130%20410%20H270%20M185%20410%20V110%20H335%20V165%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M185%20170%20L245%20110%22%20fill%3D%22none%20%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2222%20%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%3Ccircle%20cx%3D%22335%22%20cy%3D%22198%22%20r%3D%2230%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Crect%20x%3D%22315%22%20y%3D%22234%22%20width%3D%2240%20%22%20height%3D%2272%22%20rx%3D%2214%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Cpath%20d%3D%22M312%20248%20L282%20292%20M358%20248%20L388%20292%20M324%20306%20L310%20364%20M346%20306%20L360%20364%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22/%3E%0A%3C/svg%3E">
 <title>Hangman Ultimate Companion</title>
 <style>
   :root {
@@ -42,6 +42,17 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+  }
+  .home-brand {
+    cursor: pointer;
+    user-select: none;
+    border-radius: 6px;
+    padding: 2px 4px;
+    margin: -2px -4px;
+  }
+  .home-brand:active {
+    opacity: 0.75;
+    transform: scale(0.98);
   }
   header h1 {
     margin: 0;
@@ -152,6 +163,34 @@
     font-size: 0.82rem;
     cursor: pointer;
   }
+  button.btn-danger {
+    background: rgba(239, 68, 68, 0.16);
+    color: #fca5a5;
+    border: 1px solid var(--bad);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  /* Resume Banner when returning to Home mid-round */
+  .resume-banner {
+    background: var(--yellow-bg);
+    border: 1px solid var(--yellow);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .resume-banner span {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--yellow);
+  }
 
   /* Mode Toggle & Detective Roster */
   .mode-switch {
@@ -232,7 +271,7 @@
     font-size: 0.8rem;
     padding: 7px 10px;
     border-radius: 6px;
-    margin-bottom: 6px;
+    margin-top: 2px;
     background: var(--bg);
     border: 1px solid var(--border);
     color: var(--muted);
@@ -402,16 +441,70 @@
   }
   .status-banner.win { background: rgba(34,197,94,0.2); border: 1px solid var(--good); color: var(--good); }
   .status-banner.lose { background: rgba(239,68,68,0.2); border: 1px solid var(--bad); color: #fca5a5; }
+
+  /* Modal Overlay for Drop Player / Reset Scores */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 999;
+  }
+  .modal-box {
+    background: var(--panel);
+    border: 1px solid var(--yellow);
+    border-radius: 12px;
+    padding: 16px;
+    width: 100%;
+    max-width: 380px;
+  }
+  .modal-box h3 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    color: var(--yellow);
+    text-transform: uppercase;
+  }
+  .modal-box p {
+    margin: 0 0 12px;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .drop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .drop-item-btn {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+  .drop-item-btn span.drop-tag {
+    color: var(--bad);
+    font-size: 0.78rem;
+  }
 </style>
 </head>
 <body>
 
 <header>
-  <div>
+  <div class="home-brand" onclick="goHome()" title="Tap to return to Main Menu">
     <h1>Hangman Ultimate</h1>
     <div class="sub">11-Slot Rack &bull; 7-Piece Gallows</div>
   </div>
-  <div class="score-pill" onclick="promptResetScores()" title="Tap to reset scores">
+  <div class="score-pill" onclick="promptResetScores()" title="Tap to reset scores or drop a player">
     <div id="headerScoreText">Word Maker: <strong>0</strong> | Detective 1: <strong>0</strong></div>
     <small>Tap here to reset scores</small>
   </div>
@@ -419,13 +512,19 @@
 
 <div class="container">
   <div class="nav-tabs">
-    <button class="nav-btn active" onclick="showView('play', this)">Play Round</button>
-    <button class="nav-btn" onclick="showView('bank', this)">500 Word Bank</button>
-    <button class="nav-btn" onclick="showView('tiles', this)">Scores &amp; Rules</button>
+    <button class="nav-btn active" id="tabPlayBtn" onclick="showView('play', this)">Play Round</button>
+    <button class="nav-btn" id="tabBankBtn" onclick="showView('bank', this)">500 Word Bank</button>
+    <button class="nav-btn" id="tabTilesBtn" onclick="showView('tiles', this)">Scores &amp; Rules</button>
   </div>
 
   <!-- VIEW 1: PLAY ROUND -->
   <div id="view-play">
+    <!-- Resume Active Round Banner (shown if user tapped Home mid-round) -->
+    <div class="resume-banner hidden" id="resumeBanner">
+      <span>Round in progress (<span id="resumeCatText"></span>)</span>
+      <button class="btn" style="padding:7px 12px; font-size:0.8rem;" onclick="resumeRound()">Resume Round &rarr;</button>
+    </div>
+
     <!-- Detective Setup Card -->
     <div class="card" id="playersCard">
       <h2>1. Detectives &amp; Game Mode (1 vs. Many)</h2>
@@ -468,11 +567,11 @@
 
       <div style="text-align:center; color:var(--muted); font-size:0.76rem; margin:6px 0;">&mdash; OR TYPE YOUR OWN WORD (MAX 11 LETTERS) &mdash;</div>
 
-      <div class="row">
+      <div class="row" style="margin-bottom:0;">
         <input type="text" class="upper" id="customWordInput" maxlength="11" placeholder="TYPE SECRET WORD..." oninput="validateCustomInput()">
         <button class="btn" id="startCustomBtn" disabled onclick="startCustomRound()">Use Word</button>
       </div>
-      <div class="validation-msg" id="customValidation">Type 2&ndash;11 letters (A&ndash;Z). Checks your exact 3D-printed tile counts live.</div>
+      <div class="validation-msg hidden" id="customValidation"></div>
     </div>
 
     <!-- Active Round Board -->
@@ -549,7 +648,7 @@
     <div class="card">
       <h2>Session Scoreboard</h2>
       <table class="score-table" id="scoreTable"></table>
-      <button class="btn" style="width:100%;" onclick="resetAllScores()">Reset All Scores to 0</button>
+      <button class="btn" style="width:100%;" onclick="promptResetScores()">Reset Scores / Manage Players</button>
     </div>
 
     <div class="card">
@@ -560,6 +659,19 @@
         <li><strong>11-Slot Rack &amp; 7-Piece Gallows:</strong> Wrong guesses build in exact order: <strong>1. Rope &rarr; 2. Head &rarr; 3. Body &rarr; 4. L-Arm &rarr; 5. R-Arm &rarr; 6. L-Leg &rarr; 7. R-Leg</strong>.</li>
         <li><strong>Exact Tile Inventory:</strong> A&times;4, B&times;2, C&times;2, D&times;2, E&times;3, F&times;2, G&times;2, H&times;2, I&times;4, J&times;2, K&times;2, L&times;2, M&times;2, N&times;2, O&times;4, P&times;2, Q&times;1, R&times;2, S&times;2, T&times;2, U&times;2, V&times;1, W&times;2, X&times;1, Y&times;2, Z&times;2.</li>
       </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Multi-Player Drop / Reset Modal -->
+<div class="modal-backdrop hidden" id="resetModal" onclick="closeResetModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <h3>Scores &amp; Players</h3>
+    <p>Who would you like to drop from the game, or would you like to reset everything back to default Detective 1?</p>
+    <div class="drop-list" id="dropPlayerList"></div>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button class="btn-danger" onclick="confirmFullFreshReset()">Reset All Scores &amp; Start Fresh (Detective 1)</button>
+      <button class="btn-dark" onclick="closeResetModal()">Cancel</button>
     </div>
   </div>
 </div>
@@ -675,6 +787,30 @@ let state = {
   over: false
 };
 
+/* Home Button: returns to Main Menu without resetting scores */
+function goHome() {
+  showView("play", document.getElementById("tabPlayBtn"));
+  const hasActiveRound = Boolean(state.secretWord) && !state.over;
+  document.getElementById("boardCard").classList.add("hidden");
+  document.getElementById("playersCard").classList.remove("hidden");
+  document.getElementById("setupCard").classList.remove("hidden");
+  if (hasActiveRound) {
+    document.getElementById("resumeCatText").textContent = `${state.category} • ${state.secretWord.length} Letters`;
+    document.getElementById("resumeBanner").classList.remove("hidden");
+  } else {
+    document.getElementById("resumeBanner").classList.add("hidden");
+  }
+}
+
+function resumeRound() {
+  if (!state.secretWord || state.over) return;
+  document.getElementById("resumeBanner").classList.add("hidden");
+  document.getElementById("playersCard").classList.add("hidden");
+  document.getElementById("setupCard").classList.add("hidden");
+  document.getElementById("boardCard").classList.remove("hidden");
+  renderRound();
+}
+
 function setGameMode(mode) {
   session.mode = mode;
   saveSession();
@@ -694,6 +830,7 @@ function removeDetective(idx) {
   session.detectives.splice(idx, 1);
   if (state.turnIndex >= session.detectives.length) state.turnIndex = 0;
   saveSession();
+  if (!document.getElementById("boardCard").classList.contains("hidden")) renderRound();
 }
 
 function renderPlayersUI() {
@@ -706,7 +843,7 @@ function renderPlayersUI() {
     const span = document.createElement("span");
     span.className = "det-tag";
     const removeBtn = session.detectives.length > 1
-      ? `<button onclick="removeDetective(${idx})" title="Remove">&times;</button>`
+      ? `<button onclick="removeDetective(${idx})" title="Drop player">&times;</button>`
       : "";
     span.innerHTML = `${d.name} (${d.score}) ${removeBtn}`;
     tagsEl.appendChild(span);
@@ -735,17 +872,49 @@ function renderPlayersUI() {
   tbl.innerHTML = rows;
 }
 
+/* Reset Scores: single player resets straight to default Detective 1; multiplayer prompts who to drop */
 function promptResetScores() {
-  if (confirm("Reset all Word Maker and Detective scores to 0?")) {
-    resetAllScores();
+  if (session.detectives.length <= 1) {
+    if (confirm("Reset scores to 0 and start fresh as Detective 1?")) {
+      confirmFullFreshReset();
+    }
+    return;
+  }
+
+  const listEl = document.getElementById("dropPlayerList");
+  listEl.innerHTML = "";
+  session.detectives.forEach((d, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "drop-item-btn";
+    btn.innerHTML = `<span>${d.name} (${d.score} wins)</span><span class="drop-tag">Drop Player &times;</span>`;
+    btn.onclick = () => {
+      removeDetective(idx);
+      if (session.detectives.length <= 1) {
+        closeResetModal();
+      } else {
+        promptResetScores();
+      }
+    };
+    listEl.appendChild(btn);
+  });
+
+  document.getElementById("resetModal").classList.remove("hidden");
+}
+
+function closeResetModal(e) {
+  if (!e || e.target === document.getElementById("resetModal")) {
+    document.getElementById("resetModal").classList.add("hidden");
   }
 }
 
-function resetAllScores() {
+function confirmFullFreshReset() {
   session.makerScore = 0;
   session.teamScore = 0;
-  session.detectives.forEach(d => d.score = 0);
+  session.detectives = [{ name: "Detective 1", score: 0 }];
+  state.turnIndex = 0;
   saveSession();
+  closeResetModal();
+  if (!document.getElementById("boardCard").classList.contains("hidden")) renderRound();
 }
 
 function showView(view, btn) {
@@ -770,18 +939,25 @@ function checkWordTiles(word) {
       return { ok: false, msg: `Not enough '${ch}' tiles! You have ${TILE_INVENTORY[ch] || 0}, word needs ${cnt}.` };
     }
   }
-  return { ok: true, msg: `Valid! Fits 11-slot rack (${word.length} letters) & matches your tiles.` };
+  return { ok: true, msg: `Valid! Fits 11-slot rack (${word.length} letters).` };
 }
 
 function validateCustomInput() {
   const input = document.getElementById("customWordInput");
   const clean = input.value.toUpperCase().replace(/[^A-Z]/g, "");
   input.value = clean;
-  const res = checkWordTiles(clean);
   const msgEl = document.getElementById("customValidation");
   const btn = document.getElementById("startCustomBtn");
-  msgEl.textContent = clean ? res.msg : "Type 2–11 letters (A–Z). Checks your exact 3D-printed tile counts live.";
-  msgEl.className = "validation-msg" + (clean ? (res.ok ? " ok" : " err") : "");
+
+  if (!clean) {
+    msgEl.classList.add("hidden");
+    btn.disabled = true;
+    return;
+  }
+
+  const res = checkWordTiles(clean);
+  msgEl.textContent = res.msg;
+  msgEl.className = "validation-msg " + (res.ok ? "ok" : "err");
   btn.disabled = !res.ok;
 }
 
@@ -840,6 +1016,7 @@ function beginRound(word, category) {
     peek: false,
     over: false
   };
+  document.getElementById("resumeBanner").classList.add("hidden");
   document.getElementById("playersCard").classList.add("hidden");
   document.getElementById("setupCard").classList.add("hidden");
   document.getElementById("boardCard").classList.remove("hidden");
@@ -849,6 +1026,9 @@ function beginRound(word, category) {
 }
 
 function abortRound() {
+  state.secretWord = "";
+  state.over = true;
+  document.getElementById("resumeBanner").classList.add("hidden");
   document.getElementById("boardCard").classList.add("hidden");
   document.getElementById("playersCard").classList.remove("hidden");
   document.getElementById("setupCard").classList.remove("hidden");
