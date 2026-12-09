@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hangman-ultimate-v3';
+const CACHE_NAME = 'hangman-ultimate-v4';
 const ASSETS = [
   './',
   './index.html',
